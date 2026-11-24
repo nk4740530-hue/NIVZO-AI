@@ -51,4 +51,12 @@ jobs:
           name: NIVZO-AI-APK
           path: bin/*.apk
           if-no-files-found: error
+      - name: Check Project Files
+        run: |
+          ls -la
+          find . -name buildozer.spec
+
+      - name: Build Android APK
+        run: |
+          buildozer android debug
           
