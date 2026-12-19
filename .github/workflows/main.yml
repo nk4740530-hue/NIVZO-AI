@@ -26,6 +26,20 @@ jobs:
           distribution: temurin
           java-version: "17"
 
+      
+      - name: Install Android SDK Command Line Tools
+        run: |
+          mkdir -p "$HOME/.buildozer/android/platform/android-sdk/cmdline-tools"
+          cd "$HOME/.buildozer/android/platform/android-sdk/cmdline-tools"
+          wget -q https://dl.google.com/android/repository/commandlinetools-linux-13114758_latest.zip -O tools.zip
+          unzip -q tools.zip
+          mkdir -p latest
+          mv cmdline-tools/* latest/
+          rm -rf cmdline-tools tools.zip
+          yes | latest/bin/sdkmanager --licenses
+          latest/bin/sdkmanager "platform-tools" "platforms;android-35" "build-tools;35.0.0"
+          
+
       - name: Install System Dependencies
         run: |
           sudo apt-get update
