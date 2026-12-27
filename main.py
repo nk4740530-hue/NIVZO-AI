@@ -165,7 +165,7 @@ class Root(BoxLayout):
         popup.open()
 
 class NivasAIApp(App):
-    backend_url = "http://10.0.2.2:8000"
+    https://nivzo-ai-1.onrender.com
 
     def build(self):
         self.title = "NIVAS AI"
