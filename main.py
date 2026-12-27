@@ -58,8 +58,8 @@ KV = r"""
         height: dp(28)
         color: (1,1,1,1)
     TextInput:
-        id: prompt
-        hint_text: "Apna sawal ya prompt likhiye..."
+        id: message
+        hint_text: "Apna sawal ya message likhiye..."
         multiline: True
         size_hint_y: .25
         background_color: (0.12, 0.15, 0.21, 1)
@@ -106,7 +106,7 @@ class Root(BoxLayout):
             "video": "AI Video Generator",
             "math": "Math Solver"
         }[mode]
-        self.ids.prompt.hint_text = {
+        self.ids.message.hint_text = {
             "chat": "Kuch bhi poochhiye...",
             "image": "Example: A cinematic sunset over Himalaya...",
             "video": "Example: A 5 second video of a flying eagle...",
@@ -117,14 +117,14 @@ class Root(BoxLayout):
         self.output_text = ""
 
     def submit(self):
-        prompt = self.ids.prompt.text.strip()
+        message = self.ids.message.text.strip()
         if not prompt:
-            self.output_text = "Pehle apna prompt likhiye."
+            self.output_text = "Pehle apna message likhiye."
             return
         self.output_text = "Processing... please wait."
-        threading.Thread(target=self._request, args=(self.mode, prompt), daemon=True).start()
+        threading.Thread(target=self._request, args=(self.mode, message), daemon=True).start()
 
-    def _request(self, mode, prompt):
+    def _request(self, mode, message):
         app = App.get_running_app()
         try:
             base = app.backend_url.rstrip("/")
